@@ -280,6 +280,12 @@ h1, h2, h3, h4 { line-height: 1.2; }
 .integration-setup ol { margin-block: .85rem; padding-left: 1.5rem; }
 .integration-setup li + li { margin-top: .8rem; }
 .integration-setup strong { color: var(--text); }
+.reference-table { margin-top: .85rem; overflow-x: auto; }
+.reference-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: 1rem; }
+.reference-table th, .reference-table td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.reference-table th { color: var(--text); font-weight: 600; }
+.reference-table tbody th { width: 42%; }
+.reference-table code { font-size: .875rem; overflow-wrap: anywhere; }
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

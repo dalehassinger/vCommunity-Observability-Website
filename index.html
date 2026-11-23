@@ -50,7 +50,7 @@
           </article>
           <article class="hero-product" aria-labelledby="hero-ask">
             <h2 id="hero-ask">Ask</h2>
-            <p>Chat with your documents and spreadsheets using local Ollama, or query live lab systems through MCP.</p>
+            <p>Use local Ollama or LM Studio models to chat with your sources, query lab systems through MCP, and create diagrams.</p>
             <a class="preview-frame screenshot-link" href="./assets/ask-chat.webp" data-caption="vCommunity Ask sample chat">
               <span class="preview-bar"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Chat with sources</span><span class="expand" aria-hidden="true">⤢</span></span>
               <img src="./assets/ask-chat.webp" alt="Sample vCommunity Ask response about CPU Ready with numbered citations" width="1440" height="900" fetchpriority="high">
@@ -96,11 +96,11 @@
               <dt>Choose what Ask can search</dt>
               <dd>Index Markdown repositories, sites, PDFs, and spreadsheets. Pick one or more knowledge sources for each conversation.</dd>
               <dt>Check the answer against its sources</dt>
-              <dd>Ollama generates the answer on your computer. Open numbered citations to see the passages or documents Ask used.</dd>
+              <dd>Ollama or LM Studio generates answers on your computer. Open numbered citations to inspect source passages and MCP tool results.</dd>
               <dt>Ask questions about spreadsheets</dt>
               <dd>Use a DBH Insights or RVTools export. Ask can show its read-only SQL query, chart the results, or generate an HTML report.</dd>
               <dt>Save and schedule prompts</dt>
-              <dd>Reuse prompts with their sources and fill-in variables. Schedule answers for delivery by email or a named webhook.</dd>
+              <dd>Reuse prompts with sources and fill-in variables. Schedule answers for email, named webhooks, or Apple Notes on macOS.</dd>
             </dl>
             <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#vcommunity-ask-local-ai-chat">Ask documentation on GitHub <span aria-hidden="true">↗</span></a>
           </article>
@@ -165,12 +165,12 @@
           <article class="product-details">
             <h3>MCP tool calls</h3>
             <dl>
-              <dt>Use a host-side tool server</dt>
-              <dd>The Ask container sends token-protected requests to the Ask host agent. The agent runs servers from your <code>.mcp.json</code> over standard input and output, so they can use the host's PowerShell modules and lab configuration.</dd>
+              <dt>Connect local and HTTP tool servers</dt>
+              <dd>The Ask host agent runs local <code>stdio</code> servers from your MCP config with access to host PowerShell modules. Ask also connects directly to Streamable HTTP servers, including the draw.io MCP container.</dd>
               <dt>Query live lab systems</dt>
-              <dd>Dale's PowerShell server exposes 39 tools, including vCenter snapshot audits, VCF Operations metrics and alerts, switch diagnostics, and Salt checks.</dd>
+              <dd>Dale's PowerShell server exposes 39 tools, including vCenter snapshot audits, VCF Operations metrics and alerts, switch diagnostics, and Salt checks. Select a server under <strong>Tools (MCP)</strong> in the chat's Sources menu.</dd>
               <dt>Choose what can run</dt>
-              <dd>Read-only tools default to <strong>Allowed</strong>. Actions such as sending email, updating DNS, or writing a report default to <strong>Ask first</strong> and wait for <strong>Run</strong> in chat. Set a tool to <strong>Off</strong> to hide it from the model.</dd>
+              <dd>Read-only tools default to <strong>Allowed</strong>. Actions such as sending email, updating DNS, writing a report, or creating a diagram default to <strong>Ask first</strong> and wait for <strong>Run</strong> in chat. Use <strong>Off</strong> to hide a tool.</dd>
             </dl>
             <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#mcp-tools-your-own-mcp-servers">MCP setup and policies on GitHub <span aria-hidden="true">↗</span></a>
           </article>
@@ -178,11 +178,11 @@
             <h3>20 read-only Salt tools</h3>
             <dl>
               <dt>Inventory and correlate minions</dt>
-              <dd>See which Salt minions respond, look up their grains such as OS and hardware, and match them to vCenter VMs by BIOS UUID, name, hostname, or IP.</dd>
+              <dd>Check minion status and grains such as OS and hardware. <code>Get-Salt-VM-Correlation</code> matches minions to vCenter VMs by BIOS UUID, name, hostname, or IP and highlights unmatched systems.</dd>
               <dt>Inspect Linux and Windows guests</dt>
-              <dd>Check uptime, memory, disks, interfaces, services, installed packages, and pending updates. Compare VMware Tools versions inside a guest with vCenter.</dd>
+              <dd>Check uptime, memory, disks, interfaces, services, installed packages, and pending updates. Compare VMware Tools versions with vCenter, inspect Linux security and time, and review Windows roles and hardening.</dd>
               <dt>Review jobs and configuration drift</dt>
-              <dd>Look up running jobs, history, and results. <code>Get-Salt-Config-Drift</code> previews state changes with <code>test=True</code>. Target a specific minion, a pattern such as <code>web*</code>, or a comma-separated list.</dd>
+              <dd><code>Get-Salt-Config-Drift</code> previews assigned states with <code>test=True</code>. Inspect running jobs, history, and results. A target can be a minion ID, <code>web*</code>, or a comma-separated list. The documented Salt tools report findings without applying states or installing updates.</dd>
             </dl>
             <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#the-tools-in-dales-powershell-mcp-server">Full PowerShell and Salt tool catalog on GitHub <span aria-hidden="true">↗</span></a>
           </article>
@@ -190,16 +190,67 @@
         <details class="integration-setup" id="setup-mcp">
           <summary>Set up MCP and Salt on macOS</summary>
           <ol>
-            <li>Start Ask and choose an Ollama model with tool-calling support. Have a local MCP server with a <code>stdio</code> entry in <code>.mcp.json</code>. To use Dale's Salt tools, configure the PowerShell server with access to your Salt master and its minions. The example reads lab connection settings from <code>Home-Lab-Config.yaml</code> beside the MCP folder.</li>
+            <li>Start Ask and choose an Ollama or LM Studio model with tool-calling support. Prepare a local MCP server and its required PowerShell modules, then add a <code>stdio</code> entry to <code>.mcp.json</code>. Dale's server reads Salt master and other lab connection settings from <code>Home-Lab-Config.yaml</code> beside the MCP folder.</li>
             <li>From the vCommunity Observability repository, install the Ask host agent with the path to your MCP config.
               <div class="code-block"><pre><code>./ask/agent/install.sh --mcp-config /path/to/.mcp.json</code></pre></div>
             </li>
             <li>Put the installer’s <code>ASK_AGENT_TOKEN</code> in <code>.env</code> and recreate the Ask container. The default host agent URL is <code>http://host.docker.internal:9101</code>.
-              <div class="code-block"><pre><code>docker compose up -d vco-ask</code></pre></div>
+              <div class="code-block"><pre><code>docker compose up -d --build vco-ask</code></pre></div>
             </li>
-            <li>In Ask, open <strong>MCP tools</strong> under <strong>Knowledge</strong>. Verify that your server is running and review its tool policies. In a new chat, select <strong>Sources → Tools: &lt;server&gt;</strong>.</li>
+            <li>In Ask, open <strong>MCP tools</strong> under <strong>Knowledge</strong>. Verify that your server is running and review its tool policies. In a new chat, select your server under <strong>Sources → Tools (MCP)</strong>. Use <strong>Reload tools</strong> after adding functions.</li>
           </ol>
           <p>Try asking which Linux VMs have pending kernel updates or which Salt states would change on <code>web*</code>.</p>
+        </details>
+        <details class="integration-setup" id="salt-reference">
+          <summary>Salt tool reference</summary>
+          <p class="step-note">These tools belong to Dale's PowerShell MCP server. Your MCP tools page shows the live list, arguments, and policies.</p>
+          <div class="reference-table" role="region" aria-label="Salt tool reference" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Tool</th><th scope="col">What you can inspect</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>Get-Salt-Minion-Status</code></th><td>Responding minions and accepted minions that are down.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Minion-Grains</code></th><td>OS, hardware, network, storage, Salt, and security grains.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-VM-Correlation</code></th><td>Minion-to-VM matches and OS, CPU, and memory differences.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Job-History</code></th><td>Recent job functions, targets, users, and start times.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Running-Jobs</code></th><td>Active jobs and minions still working.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Job-Result</code></th><td>One job's returns, success codes, and state summary.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Config-Drift</code></th><td>State changes and failures predicted by a dry run.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Guest-Health</code></th><td>Guest uptime, CPU or load, memory, and swap.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Guest-Disk-Usage</code></th><td>File systems and drives above a usage threshold.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Guest-Network</code></th><td>Interfaces, IP and MAC addresses, DNS, and gateways.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Installed-Software</code></th><td>Package versions and version summaries across VMs.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Pending-Updates</code></th><td>Available Linux and Windows updates and reboot status.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Service-Status</code></th><td>Service states and auto-start services that are stopped.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-VMware-Tools-Guest</code></th><td>Guest Tools versions and services compared with vCenter.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Linux-Storage</code></th><td>Block devices, mounts, LVM volumes, and free space.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Linux-Security</code></th><td>SELinux, firewalld, login accounts, and admin membership.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Linux-Time</code></th><td>Time zone, clock skew, and chronyd or ntpd status.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Windows-System</code></th><td>OS build, boot dates, domain, and activation.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Windows-Updates</code></th><td>Missing KBs, update severity, and pending reboots.</td></tr>
+                <tr><th scope="row"><code>Get-Salt-Windows-Roles</code></th><td>Server roles, firewall profiles, and hardening settings.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="integration-setup" id="setup-drawio">
+          <summary>Create diagrams with the draw.io MCP server</summary>
+          <ol>
+            <li>Start the MCP server and local editor from the repository folder.
+              <div class="code-block"><pre><code>docker compose up -d drawio-mcp drawio</code></pre></div>
+            </li>
+            <li>On Ask's <strong>MCP tools</strong> page, check <strong>MCP servers over HTTP</strong>. Compose supplies the mapping below. If you have saved an HTTP server list already, add this line to it, then <strong>Save</strong> and <strong>Refresh</strong>.
+              <div class="code-block"><pre><code>drawio = http://drawio-mcp:3001/mcp</code></pre></div>
+            </li>
+            <li>Choose <strong>drawio</strong> in the chat's <strong>Tools (MCP)</strong> sources. Ask for a diagram and approve <strong>create_diagram</strong> with <strong>Run</strong>. Open it in the local web editor at <code>localhost:8082</code>, download the <code>.drawio</code> file, or use draw.io Desktop with the updated host agent.</li>
+          </ol>
+          <p>For example, ask for a diagram connecting one vCenter, three ESXi hosts, and a vSAN datastore. Place your own shape libraries in <code>drawio-libs/</code> and name the shapes in your prompt. For scheduled diagram prompts, <strong>create_diagram</strong> must be <strong>Allowed</strong>.</p>
+          <p class="step-note"><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#mcp-servers-over-http-drawio">HTTP MCP and draw.io documentation</a></p>
+        </details>
+        <details class="integration-setup" id="apple-mcp">
+          <summary>Apple Reminders MCP tools on macOS</summary>
+          <p class="step-note">The new <code>apple</code> server lists reminder lists and open items, adds items with duplicate checks, and marks items complete. Changes use <strong>Ask first</strong>. The README reports testing with a stand-in for Reminders.</p>
+          <p class="step-note">Update the host agent, then register its installed copy of <code>apple-mcp.py</code> in <code>~/.config/ask-host-agent/mcp.json</code>. Select <strong>apple</strong> in Sources and ask to add items to a named list.</p>
+          <p class="step-note"><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#apple-reminders-mcp-tools">Apple Reminders configuration</a></p>
         </details>
       </section>
 
@@ -300,6 +351,11 @@ docker compose ps</code></pre></div>
                 <div class="code-block"><pre><code>ollama pull nomic-embed-text
 ollama pull qwen3:8b</code></pre></div>
                 <p class="step-note">Set <code>ASK_CHAT_MODEL=qwen3:8b</code> in <code>.env</code> to use this example. Choose a model that fits your computer's memory.</p>
+                <details>
+                  <summary>Use LM Studio</summary>
+                  <p>In LM Studio, open <strong>Developer</strong>, enable <strong>Serve on Local Network</strong>, and start the server. On Ask's Settings page, enable <strong>LM Studio</strong>, use <code>http://127.0.0.1:1234</code>, and select <strong>Test connection</strong>. Choose chat and embedding models from an enabled provider and save.</p>
+                  <p><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#lm-studio">LM Studio setup and model settings</a></p>
+                </details>
               </li>
               <li>
                 <h4>Create folders and start Ask</h4>
@@ -329,6 +385,14 @@ docker compose ps</code></pre></div>
           </section>
         </div>
         <p class="stop-note">To stop the containers, run <code>docker compose down</code> from the repository folder.</p>
+        <details class="integration-setup">
+          <summary>Update an existing installation</summary>
+          <p class="step-note">From your application repository, pull the latest changes and rebuild the apps. Add the draw.io containers when you want diagram tools.</p>
+          <div class="code-block"><pre><code>git pull --ff-only
+docker compose up -d --build vco vco-ask
+docker compose up -d drawio-mcp drawio</code></pre></div>
+          <p class="step-note">Rerun the host-agent installer with your MCP config to update host features while keeping the agent token.</p>
+        </details>
         <div class="setup-links">
           <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#getting-started">Full README <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#try-it-with-sample-data-without-docker">Observability with Python <span aria-hidden="true">↗</span></a>
@@ -341,6 +405,7 @@ docker compose ps</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>vCommunity Observability &amp; Ask by Dale Hassinger</span>
+      <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability/blob/bad8e614d29cc632ccaefe2d7c696bd9ff0f0e9a/README.md">README source</a>
       <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability">GitHub repository <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
