@@ -2,9 +2,7 @@
 
 A simple website introducing vCommunity Observability and vCommunity Ask, with a VMware VCF Operations–inspired dark theme, project screenshots, GitHub links, and step-by-step setup guides.
 
-**[Visit the website](https://vcommunity-observability.dale17h.chatgpt.site/)**
-
-The hosted website currently requires ChatGPT sign-in.
+**[Visit the website](https://dalehassinger.github.io/vCommunity-Observability-Website/)**
 
 ## About the project
 
