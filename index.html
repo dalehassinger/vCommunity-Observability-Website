@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Set up vCommunity Observability and Ask, explore vSphere dashboards, and connect Ask to MCP tools for live vCenter and Salt queries.">
+  <meta name="description" content="Set up vCommunity Observability and Ask, install community modules, explore vSphere dashboards, and use local AI with MCP, Salt, and Obsidian.">
   <title>vCommunity Observability &amp; Ask</title>
   <link rel="icon" href="./assets/icon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
@@ -38,7 +38,7 @@
         <div class="split hero-products">
           <article class="hero-product" aria-labelledby="hero-observability">
             <h2 id="hero-observability">Observability</h2>
-            <p>Collect data from vCenter and VCF Operations and explore it in local dashboards.</p>
+            <p>Collect vCenter and VCF Operations data, explore local dashboards, and extend your lab with community modules.</p>
             <a class="preview-frame screenshot-link" href="./assets/host-health-dark.webp" data-caption="Host Health dashboard with sample data">
               <span class="preview-bar"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Host Health</span><span class="expand" aria-hidden="true">⤢</span></span>
               <img src="./assets/host-health-dark.webp" alt="Host Health dashboard with sample ESXi hosts, CPU gauges, and memory usage" width="1360" height="972" fetchpriority="high">
@@ -50,7 +50,7 @@
           </article>
           <article class="hero-product" aria-labelledby="hero-ask">
             <h2 id="hero-ask">Ask</h2>
-            <p>Use local Ollama or LM Studio models to chat with your sources, query lab systems through MCP, and create diagrams.</p>
+            <p>Chat with your sources using Ollama, LM Studio, or llama.cpp. Add MCP tools, diagrams, and Obsidian notes.</p>
             <a class="preview-frame screenshot-link" href="./assets/ask-chat.webp" data-caption="vCommunity Ask sample chat">
               <span class="preview-bar"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Chat with sources</span><span class="expand" aria-hidden="true">⤢</span></span>
               <img src="./assets/ask-chat.webp" alt="Sample vCommunity Ask response about CPU Ready with numbered citations" width="1440" height="900" fetchpriority="high">
@@ -94,17 +94,63 @@
             <h3>Ask</h3>
             <dl>
               <dt>Choose what Ask can search</dt>
-              <dd>Index Markdown repositories, sites, PDFs, and spreadsheets. Pick one or more knowledge sources for each conversation.</dd>
+              <dd>Index Markdown repositories, sites, PDFs, spreadsheets, or an Obsidian vault. Browse folders shared from your computer and choose sources per conversation.</dd>
               <dt>Check the answer against its sources</dt>
-              <dd>Ollama or LM Studio generates answers on your computer. Open numbered citations to inspect source passages and MCP tool results.</dd>
+              <dd>Ollama, LM Studio, or llama.cpp generates answers on your computer. Open citations to inspect source passages and MCP results, and compare prompt timings across models.</dd>
               <dt>Ask questions about spreadsheets</dt>
               <dd>Use a DBH Insights or RVTools export. Ask can show its read-only SQL query, chart the results, or generate an HTML report.</dd>
               <dt>Save and schedule prompts</dt>
-              <dd>Reuse prompts with sources and fill-in variables. Schedule answers for email, named webhooks, or Apple Notes on macOS.</dd>
+              <dd>Reuse prompts with sources and fill-in variables. Deliver scheduled answers by email, named webhook, Apple Notes, or new Markdown notes in Obsidian.</dd>
             </dl>
             <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#vcommunity-ask-local-ai-chat">Ask documentation on GitHub <span aria-hidden="true">↗</span></a>
           </article>
         </div>
+      </section>
+
+      <section class="section" id="modules" aria-labelledby="modules-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="modules-heading">Modules for both apps</h2>
+            <p class="section-intro">Platform API 2.0 makes each feature a module. Install community modules from a zip or catalog, review their permissions, and keep earlier versions for rollback.</p>
+          </div>
+          <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability/blob/main/docs/modules/README.md">Module guide</a>
+        </div>
+        <div class="split">
+          <article class="product-details">
+            <h3>Observability modules</h3>
+            <dl>
+              <dt>Nine built-in modules</dt>
+              <dd>Inventory, host health, datastore capacity, DBH Insights, topology, impact, GitHub Status, Logs, and Apple HomeView ship as modules.</dd>
+              <dt>Extend collection and presentation</dt>
+              <dd>Modules can provide Python or PowerShell collectors, SQLite tables, REST endpoints, dashboards, exports, and services.</dd>
+              <dt>Manage from Modules &amp; API</dt>
+              <dd>Inspect versions, license, OS support, trust, and permissions. Install a zip, browse the catalog, or select a previous version.</dd>
+            </dl>
+            <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#modules-included">Included Observability modules</a>
+          </article>
+          <article class="product-details">
+            <h3>Ask modules</h3>
+            <dl>
+              <dt>Seventeen built-in modules</dt>
+              <dd>Six knowledge source types, MCP tools, the Mac host agent, delivery channels, a report template, and a VCF diagram prompt pack.</dd>
+              <dt>Add tools and reusable content</dt>
+              <dd>Prompt packs add Saved prompts, report modules add templates, and delivery modules add destinations for scheduled answers.</dd>
+              <dt>Manage from Modules</dt>
+              <dd>Turn modules on or off and inspect dependencies. Mac-specific modules, including the host agent and PowerShell tools, are off on other operating systems.</dd>
+            </dl>
+            <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#modules">Module platform in the README</a>
+          </article>
+        </div>
+        <details class="integration-setup" id="install-modules">
+          <summary>Install, verify, and roll back a module</summary>
+          <ol>
+            <li>Open <strong>Modules &amp; API</strong> in Observability or <strong>Modules</strong> in Ask. Enter your app's API token, select <strong>Add or update a module</strong>, and choose its zip.</li>
+            <li>Review its license, OS, permissions, and whether it runs code. Put trusted signer public keys in <code>config/trusted-keys/</code>. The <code>UNSIGNED_MODULES</code> setting accepts <code>allow</code>, <code>data-only</code>, or <code>deny</code>; the default is <code>allow</code>.</li>
+            <li>Install and select <strong>Restart to load</strong>. Installed modules keep up to three versions in <code>modules-installed/</code>. Use <strong>Roll back</strong> to select the previous version, then restart to load it.</li>
+          </ol>
+          <p>For a catalog, set <code>MODULE_CATALOG</code> in <code>.env</code> to its HTTPS URL or a catalog file inside the container. At an offline site, copy module zips into <code>modules-installed/inbox/observability/</code> or <code>modules-installed/inbox/ask/</code> for installation on the next start.</p>
+          <p class="step-note">The module guide also covers signed packages, the optional <code>vco-runner</code> container for installed code, and offline bundles. The project and built-in modules use the MIT license.</p>
+        </details>
       </section>
 
       <section class="section" id="screenshots" aria-labelledby="screenshots-heading">
@@ -166,7 +212,7 @@
             <h3>MCP tool calls</h3>
             <dl>
               <dt>Connect local and HTTP tool servers</dt>
-              <dd>The Ask host agent runs local <code>stdio</code> servers from your MCP config with access to host PowerShell modules. Ask also connects directly to Streamable HTTP servers, including the draw.io MCP container.</dd>
+              <dd>MCP tools are Ask modules. The host agent runs local <code>stdio</code> servers using host PowerShell modules; Ask calls Streamable HTTP servers such as draw.io directly. Existing MCP configs are also supported.</dd>
               <dt>Query live lab systems</dt>
               <dd>Dale's PowerShell server exposes 39 tools, including vCenter snapshot audits, VCF Operations metrics and alerts, switch diagnostics, and Salt checks. Select a server under <strong>Tools (MCP)</strong> in the chat's Sources menu.</dd>
               <dt>Choose what can run</dt>
@@ -190,8 +236,8 @@
         <details class="integration-setup" id="setup-mcp">
           <summary>Set up MCP and Salt on macOS</summary>
           <ol>
-            <li>Start Ask and choose an Ollama or LM Studio model with tool-calling support. Prepare a local MCP server and its required PowerShell modules, then add a <code>stdio</code> entry to <code>.mcp.json</code>. Dale's server reads Salt master and other lab connection settings from <code>Home-Lab-Config.yaml</code> beside the MCP folder.</li>
-            <li>From the vCommunity Observability repository, install the Ask host agent with the path to your MCP config.
+            <li>Start Ask and choose a model with tool-calling support from Ollama, LM Studio, or llama.cpp. Enable the <strong>vCommunity PowerShell tools</strong> and <strong>Mac host agent</strong> modules. Prepare your PowerShell server, its required modules, and a <code>stdio</code> entry in <code>.mcp.json</code>. Dale's server reads Salt and other connections from <code>Home-Lab-Config.yaml</code> beside the MCP folder.</li>
+            <li>From the application repository, install or update the host agent with your MCP config. Agent 0.7.0 loads host tools modules; rerun the installer after installing a host tools module.
               <div class="code-block"><pre><code>./ask/agent/install.sh --mcp-config /path/to/.mcp.json</code></pre></div>
             </li>
             <li>Put the installer’s <code>ASK_AGENT_TOKEN</code> in <code>.env</code> and recreate the Ask container. The default host agent URL is <code>http://host.docker.internal:9101</code>.
@@ -249,7 +295,7 @@
         <details class="integration-setup" id="apple-mcp">
           <summary>Apple Reminders MCP tools on macOS</summary>
           <p class="step-note">The new <code>apple</code> server lists reminder lists and open items, adds items with duplicate checks, and marks items complete. Changes use <strong>Ask first</strong>. The README reports testing with a stand-in for Reminders.</p>
-          <p class="step-note">Update the host agent, then register its installed copy of <code>apple-mcp.py</code> in <code>~/.config/ask-host-agent/mcp.json</code>. Select <strong>apple</strong> in Sources and ask to add items to a named list.</p>
+          <p class="step-note">Enable the <strong>Apple Reminders</strong> module on macOS and update the host agent to copy its tools. Existing <code>~/.config/ask-host-agent/mcp.json</code> entries are supported. Select <strong>apple</strong> in Sources and ask to add items to a named list.</p>
           <p class="step-note"><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#apple-reminders-mcp-tools">Apple Reminders configuration</a></p>
         </details>
       </section>
@@ -313,14 +359,14 @@ $rng.Dispose()
               </li>
               <li>
                 <h4>Create folders and start Observability</h4>
-                <div class="code-block" data-commands="bash"><pre><code>mkdir -p data exports extra-modules control
+                <div class="code-block" data-commands="bash"><pre><code>mkdir -p data exports extra-modules control config/trusted-keys modules-installed/observability modules-installed/inbox/observability
 chmod 777 control
 if [ "$(uname -s)" = Linux ]; then
-  sudo chown -R 10001 data exports extra-modules
+  sudo chown -R 10001 data exports extra-modules modules-installed/observability modules-installed/inbox/observability
 fi
 docker compose up -d --build vco
 docker compose ps</code></pre></div>
-                <div class="code-block" data-commands="powershell"><pre><code>New-Item -ItemType Directory -Force data, exports, extra-modules, control | Out-Null
+                <div class="code-block" data-commands="powershell"><pre><code>New-Item -ItemType Directory -Force data, exports, extra-modules, control, config/trusted-keys, modules-installed/observability, modules-installed/inbox/observability | Out-Null
 docker compose up -d --build vco
 docker compose ps</code></pre></div>
                 <p class="step-note">Wait for <code>vco</code> to report <code>healthy</code>.</p>
@@ -342,8 +388,8 @@ docker compose ps</code></pre></div>
             </div>
             <ol class="steps" start="4" role="list">
               <li>
-                <h4>Install Ollama and pull models</h4>
-                <p>Install Ollama on your computer, then follow the networking instructions for your OS so the Ask container can reach it.</p>
+                <h4>Choose a local model provider</h4>
+                <p>Use Ollama, LM Studio, or llama.cpp. For Ollama, install it on your computer and follow the networking instructions so the Ask container can reach it.</p>
                 <div class="install-links">
                   <a class="text-link" href="https://ollama.com/download">Download Ollama <span aria-hidden="true">↗</span></a>
                   <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#4-set-up-ollama-for-ask">Ollama networking <span aria-hidden="true">↗</span></a>
@@ -356,17 +402,24 @@ ollama pull qwen3:8b</code></pre></div>
                   <p>In LM Studio, open <strong>Developer</strong>, enable <strong>Serve on Local Network</strong>, and start the server. On Ask's Settings page, enable <strong>LM Studio</strong>, use <code>http://127.0.0.1:1234</code>, and select <strong>Test connection</strong>. Choose chat and embedding models from an enabled provider and save.</p>
                   <p><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#lm-studio">LM Studio setup and model settings</a></p>
                 </details>
+                <details>
+                  <summary>Use llama.cpp</summary>
+                  <p>Start <code>llama-server</code> with a downloaded GGUF chat model. Replace the example file path with your model's path.</p>
+                  <div class="code-block"><pre><code>llama-server -m /path/to/chat-model.gguf --host 0.0.0.0 --port 9931 --jinja -c 32768</code></pre></div>
+                  <p>Enable <strong>llama.cpp</strong> in Ask's Settings, use <code>http://127.0.0.1:9931</code>, test the connection, select a chat model, and save. <code>--jinja</code> enables tool calls. Keep embeddings on Ollama or LM Studio, or run a separate embedding server.</p>
+                  <p><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#llamacpp">llama.cpp setup and model comparison</a></p>
+                </details>
               </li>
               <li>
                 <h4>Create folders and start Ask</h4>
-                <div class="code-block" data-commands="bash"><pre><code>mkdir -p ask-data ask-knowledge ask-sources exports control
+                <div class="code-block" data-commands="bash"><pre><code>mkdir -p ask-data ask-knowledge ask-sources ask-obsidian ask-obsidian-notes exports control drawio-libs config/trusted-keys modules-installed/ask modules-installed/inbox/ask
 chmod 777 control
 if [ "$(uname -s)" = Linux ]; then
-  sudo chown -R 10002 ask-data
+  sudo chown -R 10002 ask-data ask-obsidian-notes modules-installed/ask modules-installed/inbox/ask
 fi
 docker compose up -d --build vco-ask
 docker compose ps</code></pre></div>
-                <div class="code-block" data-commands="powershell"><pre><code>New-Item -ItemType Directory -Force ask-data, ask-knowledge, ask-sources, exports, control | Out-Null
+                <div class="code-block" data-commands="powershell"><pre><code>New-Item -ItemType Directory -Force ask-data, ask-knowledge, ask-sources, ask-obsidian, ask-obsidian-notes, exports, control, drawio-libs, config/trusted-keys, modules-installed/ask, modules-installed/inbox/ask | Out-Null
 docker compose up -d --build vco-ask
 docker compose ps</code></pre></div>
                 <p class="step-note">Wait for <code>vco-ask</code> to report <code>healthy</code>.</p>
@@ -375,6 +428,7 @@ docker compose ps</code></pre></div>
                 <h4>Index a source and ask a question</h4>
                 <p>Visit <a class="text-link" href="http://localhost:8081">localhost:8081</a>, enter your Ask token, and select <strong>Settings → Test connection</strong>. Go to <strong>Knowledge sources → Add source</strong>, wait for the sync, then select the source in <strong>New chat</strong>.</p>
                 <p class="step-note">In an empty question box, press <strong>↑</strong> or <strong>↓</strong> to revisit earlier questions from that chat.</p>
+                <p class="step-note">The prompt timer records total time, time to first output, and search time. Ask the same question with another model to compare.</p>
                 <details>
                   <summary>Start with a PDF</summary>
                   <p>Choose <strong>PDF documents</strong> as the source type, save it, then upload a product guide or runbook. Ask a question about it and open a citation to check the relevant page.</p>
@@ -384,14 +438,32 @@ docker compose ps</code></pre></div>
             </ol>
           </section>
         </div>
+        <details class="integration-setup" id="local-folders">
+          <summary>Use local folders and Obsidian</summary>
+          <ol>
+            <li>Set up to four <code>ASK_SHARE_1</code> through <code>ASK_SHARE_4</code> folders in <code>.env</code>, or set <code>OBSIDIAN_VAULT</code> to your vault's full path. Use quotes for spaces and a full path instead of <code>~</code>.
+              <div class="code-block"><pre><code>ASK_SHARE_1="/Users/you/Documents/Runbooks"
+OBSIDIAN_VAULT="/Users/you/Documents/MyVault"</code></pre></div>
+            </li>
+            <li>Run <code>docker compose up -d vco-ask</code> to recreate the mounts. Check <strong>Settings → Local folders</strong>, then use <strong>Browse</strong> when adding a knowledge source.</li>
+            <li>For Obsidian, add a <strong>Markdown repository</strong> source, leave the repository URL empty, and browse to your vault at <code>/obsidian</code>. Include <code>**/*.md</code> and exclude <code>.obsidian/**</code> and <code>.trash/**</code>.</li>
+          </ol>
+          <p>Shared source folders are mounted read-only. <strong>Save to Obsidian</strong> and scheduled Obsidian delivery write new Markdown notes inside <code>OBSIDIAN_WRITE_ROOT</code>, which defaults to the vault; the default notes folder is <code>Notes</code>. Existing notes get a numbered sibling when a name repeats.</p>
+          <p class="step-note"><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#local-folders-and-your-obsidian-vault">Folder sharing and Obsidian sources</a> · <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#obsidian-notes">Saving Obsidian notes</a></p>
+        </details>
         <p class="stop-note">To stop the containers, run <code>docker compose down</code> from the repository folder.</p>
         <details class="integration-setup">
           <summary>Update an existing installation</summary>
-          <p class="step-note">From your application repository, pull the latest changes and rebuild the apps. Add the draw.io containers when you want diagram tools.</p>
+          <p class="step-note">Pull the latest application changes, follow the updated folder preparation steps above, and rebuild both apps. Add the draw.io containers when you want diagram tools.</p>
           <div class="code-block"><pre><code>git pull --ff-only
 docker compose up -d --build vco vco-ask
 docker compose up -d drawio-mcp drawio</code></pre></div>
-          <p class="step-note">Rerun the host-agent installer with your MCP config to update host features while keeping the agent token.</p>
+          <p class="step-note">Rerun the host-agent installer for agent 0.7.0 and host tools modules while keeping its token. Built-in Ask sources now live in <code>ask/modules/source-*</code>; legacy <code>source.yaml</code> plug-ins and old module manifests still load with a warning.</p>
+        </details>
+        <details class="integration-setup">
+          <summary>Build and test with Tekton on Rancher Desktop</summary>
+          <p class="step-note">The optional <code>tekton/</code> pipeline builds both application images and runs their tests on Rancher Desktop's k3s with the <code>dockerd (moby)</code> engine. The images share the local Docker image store. The README includes setup and air-gapped instructions.</p>
+          <p class="step-note"><a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#tekton-pipeline-build-and-test-on-kubernetes">Tekton build and test guide</a></p>
         </details>
         <div class="setup-links">
           <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability#getting-started">Full README <span aria-hidden="true">↗</span></a>
@@ -405,7 +477,7 @@ docker compose up -d drawio-mcp drawio</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>vCommunity Observability &amp; Ask by Dale Hassinger</span>
-      <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability/blob/bad8e614d29cc632ccaefe2d7c696bd9ff0f0e9a/README.md">README source</a>
+      <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability/blob/e9b61d6213c14028f283ee0a74464a80d2acc209/README.md">README source · December 10, 2026</a>
       <a class="text-link" href="https://github.com/dalehassinger/vCommunity-Observability">GitHub repository <span aria-hidden="true">↗</span></a>
     </div>
   </footer>

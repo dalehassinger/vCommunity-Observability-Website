@@ -7,9 +7,10 @@ A simple website introducing vCommunity Observability and vCommunity Ask, with a
 ## About the project
 
 - **Observability** collects vCenter and VCF Operations data for local dashboards, inventory, health checks, and exports.
-- **Ask** uses local Ollama or LM Studio models to answer questions from selected documents and spreadsheets.
+- **Ask** uses local Ollama, LM Studio, or llama.cpp models to answer questions from documents, spreadsheets, shared local folders, and Obsidian vaults.
+- **Module platform 2.0** supports installing community modules from zips and catalogs, inspecting permissions and signatures, and rolling back versions in both apps.
 - **MCP and Salt** connect Ask to tools for querying lab systems, inspecting Salt minions and guest health, and reviewing configuration drift.
-- **Setup guides** cover running the apps on your computer and connecting MCP tools, including draw.io.
+- **Setup guides** cover running the apps, connecting MCP and draw.io tools, saving Obsidian notes, and the optional Tekton build pipeline.
 
 The applications are development prototypes intended for lab and evaluation use.
 
